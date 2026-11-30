@@ -2075,6 +2075,182 @@ body.is-loaded .hero__meta { animation: softUp 0.8s var(--ease) 0.15s backwards;
 }
 .phero__note svg { width: 46px; height: 44px; margin-top: 10px; }
 
+/* ---------- Selected case studies ---------- */
+.case-index {
+  padding: clamp(44px, 6vw, 88px) var(--pad) clamp(38px, 5vw, 66px);
+}
+.case-index__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(20px, 4vw, 56px);
+  flex-wrap: wrap;
+  padding-bottom: clamp(18px, 2.2vw, 26px);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: clamp(24px, 3.4vw, 44px);
+}
+.case-index__head .kicker { margin-bottom: clamp(12px, 1.6vw, 18px); }
+.case-index__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(32px, 4.9vw, 68px);
+  line-height: 0.94;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  margin: 0;
+}
+.case-index__title em {
+  font-style: italic;
+  letter-spacing: 0;
+  color: var(--grey);
+}
+.case-index__note {
+  max-width: 34ch;
+  padding-bottom: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.case-index__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2.6vw, 40px);
+}
+.case-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.case-card__frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper-2);
+  transition: border-color 0.4s var(--ease);
+}
+.case-card:hover .case-card__frame { border-color: var(--line-light); }
+.case-card__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.02;
+  transition: scale 0.9s var(--ease);
+  will-change: scale;
+}
+.case-card:hover .case-card__frame img { scale: 1.08; }
+.case-card__num {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.case-card__open {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+  transition: opacity 0.4s ease, transform 0.4s var(--ease);
+}
+.case-card__open svg { width: 16px; height: 16px; }
+.case-card:hover .case-card__open { opacity: 1; transform: none; }
+.case-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.case-card__meta {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.case-card__title {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(22px, 2.2vw, 32px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  transition: color 0.3s;
+}
+.case-card:hover .case-card__title { color: var(--ink-soft); }
+.case-card__result {
+  margin-top: 4px;
+  max-width: 34ch;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.case-card__result b { color: var(--ink); font-weight: 600; }
+.case-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.case-card__cta svg {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.35s var(--ease);
+}
+.case-card:hover .case-card__cta svg { transform: translate(3px, -3px); }
+
+@media (max-width: 900px) {
+  .case-index__grid { grid-template-columns: 1fr; gap: clamp(26px, 4vw, 38px); }
+  .case-card {
+    display: grid;
+    grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+    gap: clamp(16px, 3.2vw, 30px);
+    align-items: center;
+  }
+  .case-card__body {
+    padding-top: 0;
+    margin-top: 0;
+    border-top: 0;
+  }
+  .case-card__cta { padding-top: 12px; }
+}
+
+@media (max-width: 560px) {
+  .case-card { grid-template-columns: 1fr; gap: 0; }
+  .case-card__body {
+    padding-top: 14px;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+}
+
 /* ---------- Filter bar ---------- */
 .filters {
   position: sticky;
@@ -3870,6 +4046,7 @@ html.is-theming *::after {
   object-fit: cover;
   object-position: 50% 46%;
 }
+.case-hero__media picture { display: block; }
 .case-hero__media--pad {
   background: #f3d9d8;
 }
@@ -4218,6 +4395,13 @@ html.is-theming *::after {
   color: var(--ink-2);
 }
 
+/* five rows plus a note run a little tall for a 4:5 tile, so this version
+   tightens the rhythm instead of letting the panel outgrow the gallery */
+.case-spec--dense .case-spec__head { padding-bottom: 7px; }
+.case-spec--dense .case-spec__row { padding: 7px 0; }
+.case-spec--dense .case-spec__note { margin-top: 10px; font-size: clamp(14px, 1.2vw, 17px); }
+.case-spec--dense .case-spec__foot { padding-top: 9px; }
+
 .case-end {
   padding: clamp(54px, 8vw, 110px) var(--pad);
   border-bottom: 1px solid var(--line);
@@ -4314,6 +4498,13 @@ html.is-theming *::after {
 @media (max-width: 760px) {
   .case-hero__title { font-size: clamp(40px, 12vw, 74px); }
   .case-hero__media img { height: clamp(220px, 62vw, 360px); }
+  /* the triptych is meaningless when cropped to a phone banner, so the
+     mobile source is the single 4:5 offer poster shown whole */
+  .case-hero__media--vest img {
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-position: 50% 50%;
+  }
   .case-results { grid-template-columns: 1fr; }
   .case-result { border-left: 0; border-top: 1px solid var(--panel-line); }
   .case-result:first-child { border-top: 0; }

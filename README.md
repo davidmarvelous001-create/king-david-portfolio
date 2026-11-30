@@ -14,11 +14,12 @@ problem first, plain language copy.
 | File | Layout |
 | --- | --- |
 | `index.html` | Home. Full height portrait hero with ghost name, floating cards and a moving Flicko client marquee; then the rotating discipline words (Branding / Campaigns / Packaging) with ghost echoes, selected work, dark stats block and monochrome CTA |
-| `projects.html` | Projects. Split hero with a bleed image and hand written note, sticky text filters with counts, two column uniform grid of 24 projects where every image box is 4:5, See More paging and a See the full archive link |
+| `projects.html` | Projects. Split hero with a bleed image and hand written note, a Selected case studies row above the filters, sticky text filters with counts, a two column uniform grid of 22 projects where every image box is 4:5, See More paging and a See the full archive link |
 | `about.html` | About. Full height dark hero, portrait and short bio, a grey skills accordion, two experience rows and a moving tool logo banner |
 | `contact.html` | Contact. Full height dark hero, contact details including WhatsApp, and a mailto form |
 | `case-cadenza.html` | Case study. Cadenza billboard for Velox Real Estate: problem, constraint, idea, work and result, with a 2×2 proof gallery and a next case link |
 | `case-delight.html` | Case study. Delight Hibiscus: the same template applied to packaging, from the previous sticker and label anatomy to the print ready flat artwork |
+| `case-velox-vest.html` | Case study. Velox Vest launch: the 35% return campaign told through a triptych hero, a five beat sequence and a four tile proof gallery |
 
 ## Run it
 
@@ -47,6 +48,7 @@ The bio, project list, case-study details and metrics come from the supplied por
 - 4.2 day average turnaround from approved brief to first round.
 - 8% rise in property enquiries in three weeks after the Cadenza billboard.
 - Delight Hibiscus label delivered print ready in 24 hours.
+- 12 Velox Vest launch assets built as one system, from teaser to close.
 
 Availability is written as **Available for new projects** across the site. The Home testimonial
 section shows two real quotes in the standard grid: Adegbenro Love (Owner, Lovely Love Treats)
@@ -58,6 +60,11 @@ includes Lovely Love Treats (chocolate cake, meatpie and chinchin), Velox Vest m
 Delight lifestyle campaign, alongside the existing Delight packaging and bottle range work.
 The Projects hero uses the Velox Vest hoodie mockup. The Cadenza Brochure
 card was removed because no clean brochure image was available.
+
+The Projects page opens with three **Selected case studies**: Cadenza, Delight and Velox
+Vest. Those three cards are the only route to the case pages from the grid; the 22 project
+cards below them stay in the lightbox. The first six `All` cards deliberately cover every
+category (advertising, Web3, digital and branding) before See More extends the list.
 
 Real contact details: `david4ayomipo@gmail.com`, `+234 814 788 2426`, Port Harcourt, Nigeria.
 WhatsApp opens a chat at `wa.me/2348147882426` and is linked from the mobile menu, the footer
@@ -158,20 +165,22 @@ The home page reuses four of the same keys in `index.html`. To add a new project
 card in both files and add a matching entry to `PROJECTS`. Update the numbers inside the
 filter buttons (`.filter__count`) if the category totals change.
 
-A card that has a case study is an anchor rather than a button:
-`<a class="work-card" href="case-….html">` on Home and
-`<a class="project" href="case-….html" data-cat="…">` on Projects. Leave `data-work` off —
-the lightbox collects `[data-work]` only, so the card navigates and the lightbox's
-previous / next order skips it.
+A card that has a case study is an anchor rather than a button: `<a class="work-card"
+href="case-….html">` on Home, and `<a class="case-card">` inside `.case-index` on Projects.
+Leave `data-work` off either one — the lightbox collects `[data-work]` only, so the card
+navigates and the lightbox's previous / next order skips it. The 22 remaining grid cards are
+`<button class="project" data-work="key">` and open the lightbox.
 
-The Projects grid shows **6 at a time** out of 24. The See More button reveals another 6 and
+The Projects grid shows **6 at a time** out of 22. The See More button reveals another 6 and
 reports how many are left; hidden cards are excluded from the lightbox. Changing a filter
-resets the grid to 6.
+resets the grid to 6. The first six cards are ordered so the `All` view opens with every
+category represented. The filter keys stay `branding`, `advertising`, `digital` and `web3`;
+`advertising` is displayed as **Advertising & Marketing**.
 
 ## Case studies
 
-`case-cadenza.html` and `case-delight.html` share one template. Each page runs in the same
-order, so the argument is the structure:
+`case-cadenza.html`, `case-delight.html` and `case-velox-vest.html` share one template. Each
+page runs in the same order, so the argument is the structure:
 
 1. **Hero** — kicker, display title, one paragraph lede, a client / role / year / scope
    definition list and a full bleed image with a caption rail.
@@ -203,6 +212,12 @@ use `object-fit: cover`, and the two panel tiles fill the same ratio:
 - `.case-proof` — a light panel that contains a full artwork or document with `object-fit: contain`,
   so nothing is cropped.
 
+Velox Vest's spec panel carries five sequence rows plus a note, which is taller than a 4:5 tile
+at the old rhythm. The `case-spec--dense` modifier tightens the row padding and note so the
+panel resolves to exactly 476.6px at 1440 and 442.5px at 390, matching the image tiles. Its
+hero is a 2400×1035 triptych on desktop; below 760px a `<picture>` swaps in the single 4:5
+offer poster, because cropping three posters into a phone banner cuts each one mid-word.
+
 The gallery takes the same top margin as the other blocks (`clamp(30px, 4vw, 48px)`), captions
 sit 12px under each tile, and the tile gap is `clamp(18px, 2.4vw, 30px)`.
 
@@ -210,10 +225,11 @@ Tall artwork that would be destroyed by a 4:5 crop does not go in the gallery. D
 sticker uses `.case-legacy` instead: a two-column copy-and-image row that keeps the 1:2 ratio
 intact, stacks below 1100px, and caps the image at 320px on tablets and 300px on phones.
 
-The two case pages are linked from the matching cards on Home and Projects. Those cards are
-`<a class="work-card">` / `<a class="project">` elements without `data-work`, so they navigate
-instead of opening the lightbox; every other card stays a `<button data-work>` and still opens
-it. Keep that split when adding or removing a case study.
+The three case pages are linked from the Selected case studies row on Projects; Cadenza and
+Delight also have cards on Home. Those cards are `<a class="work-card">` / `<a class="case-card">`
+elements without `data-work`, so they navigate instead of opening the lightbox; every project
+grid card stays a `<button data-work>` and still opens it. Keep that split when adding or
+removing a case study. The next-case chain runs Cadenza → Delight → Velox Vest → Cadenza.
 
 The client quote at the end of each page is commented out until a real testimonial, name and
 role are supplied. No invented attribution ships in the meantime.
@@ -231,11 +247,15 @@ assets/img/portrait-2.jpg         second portrait
 assets/img/work-*.jpg             optimised project images
 assets/img/work-cadenza-*.jpg     Cadenza billboard, street install and detail crops
 assets/img/work-delight-*.jpg     Delight packaging, campaign and flat label
+assets/img/work-vest-*.jpg        Velox Vest triptych, teaser, objection, proof and offer posters
 ```
 
 Case-study heroes are 2400px wide. The Delight hero uses
 `work-delight-range-wide.jpg`, a horizontally extended version of the studio shot whose side
 panels repeat each row's edge pixel, so the backdrop continues without a seam on wide screens.
+The Velox Vest hero is `work-vest-hero.jpg`, a 2400×1035 triptych of the teaser, the land pie
+and the 35% offer, with hairline dividers drawn between the panels. The same five posters are
+exported at 1800×2250 for the gallery; `work-vest-offer.jpg` is also the phone hero.
 
 Images are pre-resized and compressed from the original design exports, never re-saved from an
 already compressed copy. Project cards sit at 1800px on the long edge (JPEG quality 84, under
@@ -283,11 +303,12 @@ important element should sit within about 60px of an edge in the source artwork.
 
 ```
 index.html      home structure and copy
-projects.html   hero, filters, 24 project cards, See More and lightbox
+projects.html   hero, selected case studies, filters, 22 project cards, See More and lightbox
 about.html      hero, bio, skills accordion, experience and tool marquee
 contact.html    contact details and form
 case-cadenza.html  Cadenza case study, full template
 case-delight.html  Delight Hibiscus case study, full template
+case-velox-vest.html  Velox Vest launch case study, full template
 styles.css      design system, monochrome tokens, layouts, motion and responsive rules
 script.js       preloader, menu, split text, reveals, parallax, cursor, lightbox, filters,
                 See More, accordion, counters, rotator, page transitions and mailto form

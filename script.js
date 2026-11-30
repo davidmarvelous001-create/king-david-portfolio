@@ -11,7 +11,7 @@
   const PROJECTS = {
     cadenza: {
       title: "Cadenza by Velox",
-      cat: "Advertising / Real estate",
+      cat: "Advertising & Marketing / Real estate",
       year: "2026",
       img: "assets/img/work-cadenza-billboard.jpg",
       alt: "Cadenza by Velox billboard reading Your Family Deserves a Plot",
@@ -27,7 +27,7 @@
     },
     anticipate: {
       title: "Anticipate Buy Back",
-      cat: "Advertising / Real estate",
+      cat: "Advertising & Marketing / Real estate",
       year: "2025",
       img: "assets/img/work-anticipate.jpg",
       alt: "Anticipate buy back teaser with a purple draped form and the line We've got something exciting for you",
@@ -35,7 +35,7 @@
     },
     harmony: {
       title: "Harmony Layout",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-harmony.jpg",
       alt: "Harmony Layout price drop flyer showing 460 square metres at ₦1.2M with a ₦250k initial deposit",
@@ -43,7 +43,7 @@
     },
     bridge: {
       title: "Bridge Layout Phase 2",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-bridge.jpg",
       alt: "Bridge Layout Phase 2 flyer showing ₦1.5M plots with three and six month payment plans",
@@ -67,7 +67,7 @@
     },
     bora: {
       title: "BORA by Eneka",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-bora.jpg",
       alt: "BORA by Eneka new price alert flyer",
@@ -75,7 +75,7 @@
     },
     gardenia: {
       title: "Gardenia Pre Launch",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-gardenia.jpg",
       alt: "Gardenia pre launch offer flyer",
@@ -83,7 +83,7 @@
     },
     luxe: {
       title: "LUXE Apartments",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-luxe.jpg",
       alt: "LUXE Apartments property flyer",
@@ -91,7 +91,7 @@
     },
     "velox-billboard": {
       title: "Velox City Billboard",
-      cat: "Advertising / Real estate",
+      cat: "Advertising & Marketing / Real estate",
       year: "2025",
       img: "assets/img/work-velox-billboard.jpg",
       alt: "Velox city billboard reading You Can Own A Part Of The City",
@@ -147,7 +147,7 @@
     },
     august: {
       title: "August Flash Sales",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-august.jpg",
       alt: "August flash sales property promotion",
@@ -155,7 +155,7 @@
     },
     marquis: {
       title: "Marquis Allocation",
-      cat: "Advertising",
+      cat: "Advertising & Marketing",
       year: "2025",
       img: "assets/img/work-marquis.jpg",
       alt: "Marquis estate launch and allocation flyer",
@@ -209,7 +209,7 @@
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
   /* ---------- Cursor label targets ---------- */
-  $$(".work-card, .project").forEach((el) => { if (!el.dataset.cursor) el.dataset.cursor = "View"; });
+  $$(".work-card, .project, .case-card").forEach((el) => { if (!el.dataset.cursor) el.dataset.cursor = "View"; });
   $$(".cta__mail, a.contact-detail[href^='mailto']").forEach((el) => { el.dataset.cursor = "Email"; });
   $$("a.contact-detail[href^='tel']").forEach((el) => { el.dataset.cursor = "Call"; });
   $$(".social").forEach((el) => { el.dataset.cursor = "Social"; });
