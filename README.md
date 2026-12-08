@@ -64,8 +64,10 @@ Brochure card was removed because no clean brochure image was available.
 
 The Projects page opens with three **Selected case studies**: Cadenza, Delight and Velox
 Vest. Those three cards are the only route to the case pages from the grid; the 33 project
-cards below them stay in the lightbox. The first six `All` cards deliberately cover every
-category (advertising, Web3, digital and branding) before See More extends the list.
+cards below them stay in the lightbox. The Home work grid adds a fifth card, Black Friday
+Sales, which opens the same lightbox entry as the Projects card. The first six `All` cards
+deliberately cover every category (advertising, Web3, digital and branding) before See More
+extends the list.
 
 Real contact details: `david4ayomipo@gmail.com`, `+234 814 788 2426`, Port Harcourt, Nigeria.
 WhatsApp opens a chat at `wa.me/2348147882426` and is linked from the mobile menu, the footer
@@ -162,9 +164,11 @@ Projects live in two places:
 2. **`script.js`** the `PROJECTS` object holds the lightbox title, category, year,
    image, alt text and description for each `data-work` key.
 
-The home page reuses four of the same keys in `index.html`. To add a new project, copy a
-card in both files and add a matching entry to `PROJECTS`. Update the numbers inside the
-filter buttons (`.filter__count`) if the category totals change.
+The home page has five cards in `index.html`: Cadenza and Delight link to their case
+studies, while fwog, Velox Vest and Black Friday reuse the same `data-work` keys and open the
+lightbox. To add a new project, copy a card in both files and add a matching entry to
+`PROJECTS`. Update the numbers inside the filter buttons (`.filter__count`) if the category
+totals change.
 
 A card that has a case study is an anchor rather than a button: `<a class="work-card"
 href="case-….html">` on Home, and `<a class="case-card">` inside `.case-index` on Projects.
