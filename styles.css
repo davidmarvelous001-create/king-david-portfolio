@@ -873,9 +873,15 @@ main { display: block; }
   width: clamp(300px, 44vw, 610px);
   height: min(76svh, 780px);
   margin: 0;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: pointer;
   translate: calc(var(--mx, 0) * 12px) calc(var(--my, 0) * 7px);
   will-change: translate;
+}
+.ih__portrait:focus-visible {
+  outline: 2px solid var(--panel-fg);
+  outline-offset: 8px;
+  border-radius: 10px;
 }
 .ih__portrait img {
   width: 100%;
@@ -883,8 +889,12 @@ main { display: block; }
   object-fit: cover;
   object-position: 50% 8%;
   filter: grayscale(1) contrast(1.06) brightness(0.98);
+  transition: filter 0.45s var(--ease);
   -webkit-mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 66%, rgba(0, 0, 0, 0.55) 88%, transparent 100%);
+}
+.ih__portrait.is-colour img {
+  filter: grayscale(0) contrast(1.03) brightness(1);
 }
 
 .ih__name {

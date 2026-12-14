@@ -810,6 +810,28 @@
     });
   }
 
+  /* ---------- Hero portrait colour flash ---------- */
+  const portrait = $("[data-ih-portrait]");
+  if (portrait) {
+    let colourTimer = null;
+    const flashColour = () => {
+      clearTimeout(colourTimer);
+      portrait.classList.add("is-colour");
+      colourTimer = setTimeout(() => portrait.classList.remove("is-colour"), 2000);
+    };
+    portrait.addEventListener("pointerenter", (e) => {
+      if (e.pointerType === "mouse") flashColour();
+    });
+    portrait.addEventListener("pointerdown", flashColour);
+    portrait.addEventListener("focus", flashColour);
+    portrait.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flashColour();
+      }
+    });
+  }
+
   /* ---------- Live text pointer response ---------- */
   if (isFinePointer && !reduced) {
     const liveText = $$("h1, h2").filter(
