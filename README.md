@@ -14,7 +14,7 @@ problem first, plain language copy.
 | File | Layout |
 | --- | --- |
 | `index.html` | Home. Full height portrait hero with ghost name, floating cards and a moving Flicko client marquee; then the rotating discipline words (Branding / Campaigns / Packaging) with ghost echoes, selected work, dark stats block and monochrome CTA |
-| `projects.html` | Projects. Split hero with a bleed image and hand written note, a Selected case studies row above the filters, sticky text filters with counts, a two column uniform grid of 33 projects where every image box is 4:5, See More paging and a See the full archive link |
+| `projects.html` | Projects. Split hero with a bleed image and hand written note, a Selected case studies row above the filters, sticky text filters with counts, a two column uniform grid of 38 projects where every image box is 4:5, See More paging and a See the full archive link |
 | `about.html` | About. Full height dark hero, portrait and short bio, a grey skills accordion, two experience rows and a moving tool logo banner |
 | `contact.html` | Contact. Full height dark hero, contact details including WhatsApp, and a mailto form |
 | `case-cadenza.html` | Case study. Cadenza billboard for Velox Real Estate: problem, constraint, idea, work and result, with a 2×2 proof gallery and a next case link |
@@ -59,11 +59,13 @@ The latest project images were refreshed from the shared Drive folder. The brand
 includes Lovely Love Treats (chocolate cake, meatpie and chinchin), Velox Vest merch and the
 Delight lifestyle campaign, alongside the existing Delight packaging and bottle range work.
 The Advertising & Marketing set adds the Black Friday price list, two more LUXE sheets and
-eight The Retreat flyers. The Projects hero uses the Velox Vest hoodie mockup. The Cadenza
-Brochure card was removed because no clean brochure image was available.
+eight The Retreat flyers. The Web3 set now carries all nine sites from the shared Drive
+folder: fwog, KAERU, The Boys, Wally the Alligator, $BUDZBURN, Degen Figures, Munchy,
+Obvious Rugpull and Squidward. The Projects hero uses the Velox Vest hoodie mockup. The
+Cadenza Brochure card was removed because no clean brochure image was available.
 
 The Projects page opens with three **Selected case studies**: Cadenza, Delight and Velox
-Vest. Those three cards are the only route to the case pages from the grid; the 33 project
+Vest. Those three cards are the only route to the case pages from the grid; the 38 project
 cards below them stay in the lightbox. The Home work grid adds a fifth card, Black Friday
 Sales, which opens the same lightbox entry as the Projects card. The first six `All` cards
 deliberately cover every category (advertising, Web3, digital and branding) before See More
@@ -173,10 +175,10 @@ totals change.
 A card that has a case study is an anchor rather than a button: `<a class="work-card"
 href="case-….html">` on Home, and `<a class="case-card">` inside `.case-index` on Projects.
 Leave `data-work` off either one — the lightbox collects `[data-work]` only, so the card
-navigates and the lightbox's previous / next order skips it. The 33 remaining grid cards are
+navigates and the lightbox's previous / next order skips it. The 38 remaining grid cards are
 `<button class="project" data-work="key">` and open the lightbox.
 
-The Projects grid shows **6 at a time** out of 33. The See More button reveals another 6 and
+The Projects grid shows **6 at a time** out of 38. The See More button reveals another 6 and
 reports how many are left; hidden cards are excluded from the lightbox. Changing a filter
 resets the grid to 6. The first six cards are ordered so the `All` view opens with every
 category represented. The filter keys stay `branding`, `advertising`, `digital` and `web3`;
@@ -265,6 +267,15 @@ assets/img/work-vest-*.jpg        Velox Vest triptych, proofs and the rest of th
 assets/img/work-retreat-*.jpg     The Retreat pre launch, unit and offer flyers
 assets/img/work-luxe-*.jpg        LUXE Residence price ladder and payment plan flyers
 assets/img/work-black-friday.jpg  Black Friday estate price list flyer
+assets/img/work-fwog.jpg          fwog on sol hero crop
+assets/img/work-kaeru.jpg         KAERU hero crop
+assets/img/work-boys.jpg          The Boys hero crop
+assets/img/work-wally.jpg         Wally the Alligator hero crop
+assets/img/work-budzburn.jpg      $BUDZBURN hero crop
+assets/img/work-degen-figures.jpg Degen Figures hero crop
+assets/img/work-munchy.jpg        Munchy hero crop
+assets/img/work-obvious-rugpull.jpg Obvious Rugpull hero crop
+assets/img/work-squidward.jpg     Squidward hero crop
 ```
 
 Case-study heroes are 2400px wide. The Delight hero uses
@@ -280,6 +291,9 @@ already compressed copy. Project cards sit at 1800px on the long edge (JPEG qual
 about 650KB) so headline type stays sharp in the lightbox on 2× screens; a 1600px file is fine
 for anything that is mostly photography. Anything under 1400px will look soft when the lightbox
 scales it up.
+The Web3 sources are full page screenshots between 2880 and 5760px wide and up to 32,768px
+tall, so each card uses the top 4:5 crop of the page, resized to 1800×2250. Cropping from the
+full page keeps the header and hero in one card without stretching the layout.
 
 Every project card is a 4:5 box with `object-fit: cover`, so artwork that is not 4:5 gets its
 edges cut. Do not let that happen to a logo: pad the export to a 4:5 canvas first.
@@ -326,7 +340,7 @@ mounted print. Swap it if a complete export turns up.
 
 ```
 index.html      home structure and copy
-projects.html   hero, selected case studies, filters, 33 project cards, See More and lightbox
+projects.html   hero, selected case studies, filters, 38 project cards, See More and lightbox
 about.html      hero, bio, skills accordion, experience and tool marquee
 contact.html    contact details and form
 case-cadenza.html  Cadenza case study, full template
